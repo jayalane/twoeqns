@@ -68,7 +68,9 @@ Reliability \emph{multiplies} - gets worse with each component
 \begin{block}{\textcolor{green}{+ Parallel System (Redundant)}}
 \textbf{``We succeed if ANY component succeeds''}
 \footnotesize
-$$P_{system} = 1 - (1-P_1) \times (1-P_2) \times \ldots \times (1-P_N)$$
+\[
+  P_{system} = 1 - (1-P_1) \times (1-P_2) \times \ldots \times (1-P_N)
+\]
 Failure probability \emph{multiplies} - gets exponentially better
 \end{block}
 \end{column}
@@ -187,6 +189,7 @@ All hit p99 & (3 × 500ms) & (max of 500,500,500) & (min of 500,500,500) \\
 % Slide 7: Tail Latency Problem
 \begin{frame}{The Tail Latency Problem: Why Pattern Choice Matters}
 \framesubtitle{Each operation: p50=50ms, p99.9=500ms (1 in 1000 requests slow)}
+\footnotesize
 
 \begin{block}{Serial: 3 calls in sequence}
 Probability that at least one call hits p99.9:
