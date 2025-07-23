@@ -297,4 +297,75 @@ The choice between serial and parallel operations isn't just an implementation d
 \normalsize \textbf{Choose wisely. Your users will thank you.}
 \end{frame}
 
+% Slide 10: Queueing Theory - Utilization vs Latency
+\begin{frame}{Queueing Theory: The Hidden Cost of High Utilization}
+\framesubtitle{M/G/1 Queue: Poisson arrivals, General service time, Single server}
+
+\begin{block}{The Fundamental Equation}
+For a queue with utilization $\rho$ (where $0 < \rho < 1$):
+$$E[W] = \frac{\lambda \cdot E[S^2]}{2(1-\rho)} = \frac{\rho \cdot E[S^2]}{2E[S](1-\rho)}$$
+Where $\lambda$ = arrival rate, $E[S]$ = mean service time, $\rho = \lambda \cdot E[S]$
+\end{block}
+
+\begin{alertblock}{Key Insight}
+As utilization approaches 100\%, latency approaches infinity. The relationship is non-linear and exponential.
+\end{alertblock}
+
+\begin{exampleblock}{Our Scenario}
+\begin{itemize}
+    \item Arrival rate: $\lambda$ varies from 0.5 to 0.999 requests/second
+    \item Service time: Normal distribution, mean = 1s, std = 1s (truncated at 0)
+    \item Utilization: $\rho = \lambda \times 1s = \lambda$ (ranges from 50\% to 99.9\%)
+    \item Single queue processing requests
+\end{itemize}
+\end{exampleblock}
+\end{frame}
+
+% Slide 11: Utilization vs Latency Numbers
+\begin{frame}{Utilization vs Latency: The Numbers That Will Shock You}
+\framesubtitle{Expected latency percentiles for different utilization levels}
+
+\begin{table}[h]
+\centering
+\tiny
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Utilization ($\lambda$)} & \textbf{Mean Latency} & \textbf{p50 Latency} & \textbf{p99 Latency} & \textbf{p999 Latency} \\
+\hline
+30\% (0.3) & 1.9s & \textbf{1.0s} & 7.4s & 12.8s \\
+\hline
+40\% (0.4) & 2.3s & \textbf{1.1s} & 9.1s & 15.7s \\
+\hline
+50\% (0.5) & 3.0s & 1.4s & 11.5s & 19.8s \\
+\hline
+70\% (0.7) & 4.3s & 2.0s & 16.5s & 28.4s \\
+\hline
+80\% (0.8) & 6.0s & 2.8s & 23.0s & 39.6s \\
+\hline
+90\% (0.9) & 11.0s & 5.2s & 42.1s & 72.4s \\
+\hline
+95\% (0.95) & 21.0s & 9.9s & 80.8s & 139.0s \\
+\hline
+99\% (0.99) & 101.0s & 47.5s & 388.7s & 668.5s \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{exampleblock}{Real-World Translation}
+\begin{itemize}
+    \item \textbf{30-40\% utilization:} p50 latency ≈ 1 second (close to service time)
+    \item \textbf{80\% utilization:} Seems efficient, but 1\% of requests take 23+ seconds
+    \item \textbf{95\% utilization:} "Highly optimized", but p99 latency is over 1 minute
+    \item \textbf{99\% utilization:} Nearly 7 minutes for p99 - completely unusable
+\end{itemize}
+\end{exampleblock}
+
+\begin{alertblock}{The Engineering Lessons}
+\begin{itemize}
+    \item \textbf{Systems:} HIGH UTILIZATION IS THE ENEMY OF LOW LATENCY. Keep utilization below 70\%.
+    \item \textbf{Humans:} Since human labor can be modeled this way, the relationship between busy-ness and velocity applies to human systems as well.
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
 \end{document}

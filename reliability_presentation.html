@@ -179,7 +179,7 @@
 <body>
 
 <div class="slide-counter">
-    <span id="current-slide">1</span> / <span id="total-slides">9</span>
+    <span id="current-slide">1</span> / <span id="total-slides">11</span>
 </div>
 
 <div class="navigation-hint">
@@ -655,6 +655,125 @@ const result = await Promise.race(readRequests);
     
     <div class="vs">
         <p>Choose wisely. Your users will thank you.</p>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Queueing Theory: The Hidden Cost of High Utilization</h2>
+    <p><em>M/G/1 Queue: Poisson arrivals, General service time, Single server</em></p>
+    
+    <div class="equation-box">
+        <h3>The Fundamental Equation</h3>
+        <p>For a queue with utilization ρ (where 0 < ρ < 1):</p>
+        $$E[W] = \frac{\lambda \cdot E[S^2]}{2(1-\rho)} = \frac{\rho \cdot E[S^2]}{2E[S](1-\rho)}$$
+        <p>Where λ = arrival rate, E[S] = mean service time, ρ = λ · E[S]</p>
+    </div>
+    
+    <div class="key-insight">
+        💡 <strong>Key Insight:</strong> As utilization approaches 100%, latency approaches infinity. The relationship is non-linear and exponential.
+    </div>
+    
+    <div class="highlight">
+        <h3>Our Scenario</h3>
+        <ul>
+            <li>Arrival rate: λ varies from 0.5 to 0.999 requests/second</li>
+            <li>Service time: Normal distribution, mean = 1s, std = 1s (truncated at 0)</li>
+            <li>Utilization: ρ = λ × 1s = λ (ranges from 50% to 99.9%)</li>
+            <li>Single queue processing requests</li>
+        </ul>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Utilization vs Latency: The Numbers That Will Shock You</h2>
+    <p><em>Expected latency percentiles for different utilization levels</em></p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Utilization (λ)</th>
+                <th>Mean Latency</th>
+                <th>p50 Latency</th>
+                <th>p99 Latency</th>
+                <th>p999 Latency</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>30% (0.3)</td>
+                <td>1.9s</td>
+                <td><strong>1.0s</strong></td>
+                <td>7.4s</td>
+                <td>12.8s</td>
+            </tr>
+            <tr>
+                <td>40% (0.4)</td>
+                <td>2.3s</td>
+                <td><strong>1.1s</strong></td>
+                <td>9.1s</td>
+                <td>15.7s</td>
+            </tr>
+            <tr>
+                <td>50% (0.5)</td>
+                <td>3.0s</td>
+                <td>1.4s</td>
+                <td>11.5s</td>
+                <td>19.8s</td>
+            </tr>
+            <tr>
+                <td>70% (0.7)</td>
+                <td>4.3s</td>
+                <td>2.0s</td>
+                <td>16.5s</td>
+                <td>28.4s</td>
+            </tr>
+            <tr>
+                <td>80% (0.8)</td>
+                <td>6.0s</td>
+                <td>2.8s</td>
+                <td>23.0s</td>
+                <td>39.6s</td>
+            </tr>
+            <tr>
+                <td>90% (0.9)</td>
+                <td>11.0s</td>
+                <td>5.2s</td>
+                <td>42.1s</td>
+                <td>72.4s</td>
+            </tr>
+            <tr>
+                <td>95% (0.95)</td>
+                <td>21.0s</td>
+                <td>9.9s</td>
+                <td>80.8s</td>
+                <td>139.0s</td>
+            </tr>
+            <tr>
+                <td>99% (0.99)</td>
+                <td>101.0s</td>
+                <td>47.5s</td>
+                <td>388.7s</td>
+                <td>668.5s</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="highlight">
+        <h3>Real-World Translation</h3>
+        <ul>
+            <li><strong>30-40% utilization:</strong> p50 latency ≈ 1 second (close to service time)</li>
+            <li><strong>80% utilization:</strong> Seems efficient, but 1% of requests take 23+ seconds</li>
+            <li><strong>95% utilization:</strong> "Highly optimized", but p99 latency is over 1 minute</li>
+            <li><strong>99% utilization:</strong> Nearly 7 minutes for p99 - completely unusable</li>
+        </ul>
+    </div>
+    
+    <div class="key-insight">
+        <h3>💡 The Engineering Lessons</h3>
+        <ul>
+            <li><strong>Systems:</strong> HIGH UTILIZATION IS THE ENEMY OF LOW LATENCY. Keep utilization below 70%.</li>
+            <li><strong>Humans:</strong> Since human labor can be modeled this way, the relationship between busy-ness and velocity applies to human systems as well.</li>
+        </ul>
     </div>
 </div>
 
