@@ -23,8 +23,8 @@
 \newcommand{\highlight}[1]{\colorbox{yellow!30}{#1}}
 
 % Title page
-\title{The Exponential Power of Redundancy}
-\subtitle{Reliability \& Latency Equations That Every Engineer Should Know}
+\title{Three big equations}
+\subtitle{Three simple but surprising equations every engineer should know}
 \author{System Design Presentation}
 \date{\today}
 
@@ -33,7 +33,7 @@
 \frame{\titlepage}
 
 % Slide 1: Title slide content
-\begin{frame}{The Exponential Power of Redundancy}
+\begin{frame}{Three big equations}
 \begin{alertblock}{Key Message}
 Small changes in how we combine system components lead to exponential improvements in reliability and dramatic reductions in tail latency.
 \end{alertblock}
@@ -313,9 +313,9 @@ As utilization approaches 100\%, latency approaches infinity. The relationship i
 
 \begin{exampleblock}{Our Scenario}
 \begin{itemize}
-    \item Arrival rate: $\lambda$ varies from 0.5 to 0.999 requests/second
+    \item Arrival rate: $\lambda$ varies from 0.3 to 0.999 requests/second
     \item Service time: Normal distribution, mean = 1s, std = 1s (truncated at 0)
-    \item Utilization: $\rho = \lambda \times 1s = \lambda$ (ranges from 50\% to 99.9\%)
+    \item Utilization: $\rho = \lambda \times 1s = \lambda$ (ranges from 30\% to 99.9\%)
     \item Single queue processing requests
 \end{itemize}
 \end{exampleblock}
@@ -348,12 +348,14 @@ As utilization approaches 100\%, latency approaches infinity. The relationship i
 \hline
 99\% (0.99) & 101.0s & 47.5s & 388.7s & 668.5s \\
 \hline
+99.9\% (0.999) & 1001.0s & 471.0s & 3857.0s & 6632.0s \\
+\hline
 \end{tabular}
 \end{table}
 
 \begin{exampleblock}{Real-World Translation}
 \begin{itemize}
-    \item \textbf{30-40\% utilization:} p50 latency ≈ 1 second (close to service time)
+    \item \textbf{30-40\% utilization:} p50 latency $\approx$ 1 second (close to service time)
     \item \textbf{80\% utilization:} Seems efficient, but 1\% of requests take 23+ seconds
     \item \textbf{95\% utilization:} "Highly optimized", but p99 latency is over 1 minute
     \item \textbf{99\% utilization:} Nearly 7 minutes for p99 - completely unusable

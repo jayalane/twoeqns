@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Exponential Power of Redundancy in System Design</title>
+    <title>Three big equations</title>
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
@@ -187,8 +187,8 @@
 </div>
 
 <div class="slide active">
-    <h1>The Exponential Power of Redundancy</h1>
-    <h2 style="text-align: center; color: #7f8c8d;">Reliability & Latency Equations That Every Engineer Should Know</h2>
+    <h1>Three big equations</h1>
+    <h2 style="text-align: center; color: #7f8c8d;">Three simple but surprising equations every engineer should know</h2>
     
     <div class="highlight">
         <p><strong>Key Message:</strong> Small changes in how we combine system components lead to exponential improvements in reliability and dramatic reductions in tail latency.</p>
@@ -676,9 +676,9 @@ const result = await Promise.race(readRequests);
     <div class="highlight">
         <h3>Our Scenario</h3>
         <ul>
-            <li>Arrival rate: λ varies from 0.5 to 0.999 requests/second</li>
+            <li>Arrival rate: λ varies from 0.3 to 0.999 requests/second</li>
             <li>Service time: Normal distribution, mean = 1s, std = 1s (truncated at 0)</li>
-            <li>Utilization: ρ = λ × 1s = λ (ranges from 50% to 99.9%)</li>
+            <li>Utilization: ρ = λ × 1s = λ (ranges from 30% to 99.9%)</li>
             <li>Single queue processing requests</li>
         </ul>
     </div>
@@ -754,6 +754,13 @@ const result = await Promise.race(readRequests);
                 <td>47.5s</td>
                 <td>388.7s</td>
                 <td>668.5s</td>
+            </tr>
+            <tr>
+                <td>99.9% (0.999)</td>
+                <td>1001.0s</td>
+                <td>471.0s</td>
+                <td>3857.0s</td>
+                <td>6632.0s</td>
             </tr>
         </tbody>
     </table>
